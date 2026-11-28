@@ -187,8 +187,7 @@ io.on("connection", (socket: Socket) => {
     }
 
     const trimmedNickname = nickname.trim();
-    const nicknameRegex = /^[가-힣a-zA-Z0-9\s\-_*()₩/,.^\\~?]{2,12}$/;
-
+    const nicknameRegex = /^[가-힣a-zA-Z0-9\s\-_*()\u20a9/,.^\\~?]{2,12}$/;
     if (!nicknameRegex.test(trimmedNickname)) {
       return socket.emit("nickname-check-result", {
         available: false,

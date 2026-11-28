@@ -13,15 +13,26 @@ const App = () => {
   const [connected, setConnected] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
   const [status, setStatus] = useState<RoomStatus>("WAIT");
-  const [showfirstWindow, setShowFirstWindow] = useState<boolean>(true);
-  const [entered, setEntered] = useState(false);
-  const hasJoinedRef = useRef(false);
+  const [entryEntered, setEntryEntered] = useState(false);
   const [skip, setSkip] = useState(() => {
     return localStorage.getItem("skipGuide") === "true";
   });
   const [activeModal, setActiveModal] = useState<"guide" | "nickname" | "none">(
     "none",
   );
+  const hasJoinedRef = useRef(false);
+
+  const handleEntryClick = () => {
+    if (!socket.connected) {
+      socket.connect();
+    }
+
+    if (skip) {
+      setActiveModal("nickname");
+    } else {
+      setActiveModal("guide");
+    }
+  };
 
   const handleGuideConfirm = (skipChecked: boolean) => {
     setSkip(skipChecked);
@@ -36,7 +47,7 @@ const App = () => {
 
     socket.emit("join-room", { nickname: nickname.trim() });
     setActiveModal("none");
-    setEntered(true);
+    setEntryEntered(true);
   };
 
   useEffect(() => {
@@ -50,30 +61,11 @@ const App = () => {
         }),
       );
     };
+
     currentClock();
     const timer = setInterval(currentClock, 1000);
     return () => clearInterval(timer);
   }, []);
-
-  const handleEnterClick = () => {
-    if (!socket.connected) {
-      socket.connect();
-    }
-
-    if (skip) {
-      setActiveModal("nickname");
-    } else {
-      setActiveModal("guide");
-    }
-    setShowFirstWindow(false);
-  };
-
-  const enterGameRoom = (skipChecked?: boolean) => {
-    if (skipChecked) localStorage.setItem("skipGuide", "true");
-    if (!entered) {
-      setEntered(true);
-    }
-  };
 
   useEffect(() => {
     socket.on("connect", () => setConnected(true));
@@ -88,20 +80,22 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    if (entered || activeModal !== "none") return;
+    if (entryEntered || activeModal !== "none") return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return;
       e.preventDefault();
-      handleEnterClick();
+      window.removeEventListener("keydown", handleKeyDown);
+      handleEntryClick();
     };
 
-    window.addEventListener("keydown", handleKeyDown, { once: true });
+    window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [entered, activeModal]);
+  }, [entryEntered, activeModal]);
 
   return (
     <div className="desktop-screen">
-      {!entered && activeModal === "none" && (
+      {!entryEntered && activeModal === "none" && (
         <>
           <div className="main-window">
             <CommonHeader
@@ -120,7 +114,7 @@ const App = () => {
 
               <div>
                 {activeModal === "none" && (
-                  <button className="enterRoom" onClick={handleEnterClick}>
+                  <button className="enterRoom" onClick={handleEntryClick}>
                     PRESS ANY KEY
                   </button>
                 )}
@@ -152,12 +146,11 @@ const App = () => {
         />
       )}
 
-      {entered && (
+      {entryEntered && (
         <WaitingRoom
           onClose={() => {
-            setEntered(false);
+            setEntryEntered(false);
             setActiveModal("none");
-            setShowFirstWindow(true);
             socket.disconnect();
           }}
         />
