@@ -24,13 +24,13 @@
 ## 2. 🔐 안정적인 유저 진입을 위한 유효성 검사
 
 - 실시간 데이터 검증 및 예외 처리
-  - 대기실 진입 전 닉네임 글자 수(2~8자) 제한 및 현재 접속 중인 유저와의 중복 여부를 실시간으로 검증하도록 구현했습니다.
+  - 대기실 진입 전 닉네임 글자 수(2~12자) 제한 및 현재 접속 중인 유저와의 중복 여부를 실시간으로 검증하도록 구현했습니다.
     <br>
-    <img width="662" height="386" alt="image" src="https://github.com/user-attachments/assets/46183721-a65b-49e3-9f02-691a8fc9e89a" />
-    <img width="662" height="386" alt="image" src="https://github.com/user-attachments/assets/866595db-7748-4ae9-8fae-aecff50c8c4f" />
+    ![alt text](image.png)
+    ![alt text](image-1.png)
 - 조건부 UI 활성화로 오작동 방지
   - 유효성 검사를 통과한 경우에만 '설정' 버튼이 활성화되도록 인터페이스를 제어하여 유저의 잘못된 입력을 원천 차단했습니다.
-    <img width="662" height="386" alt="image" src="https://github.com/user-attachments/assets/70f78be4-6538-4bb2-95f7-6a4aed26f77c" />
+    ![alt text](image-2.png)
 
 ## 3. 💬 Socket.io 기반 실시간 대기실 시스템 구축
 
@@ -40,7 +40,7 @@
 
 - 룸 상태 실시간 동기화 및 시스템 메세지 알림
   - 유저의 입장·퇴장 상태 및 방장의 게임시간 변경 사항을 시스템 메세지를 통해 실시간으로 전송했습니다. 이를 통해 대기실 내 모든 유저가 동기화된 동일한 화면과 정보를 끊김 없이 인지할 수 있도록 구현했습니다.
-  - <img width="562" height="70" alt="image" src="https://github.com/user-attachments/assets/53c9d3db-ec89-4482-8f15-e9e8268c4442" />
+    <img width="562" height="70" alt="image" src="https://github.com/user-attachments/assets/53c9d3db-ec89-4482-8f15-e9e8268c4442" />
   - 유저의 레디(준비)/취소 상태와 방장의 강제시작 취소 사항을 시스템 메세지로 표현하여 대기실 내 모든 플레이어에게 실시간 동기화하여 플레이어 간의 싱크를 맞췄습니다.
 
 </br>
