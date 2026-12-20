@@ -24,13 +24,16 @@
 ## 2. 🔐 안정적인 유저 진입을 위한 유효성 검사
 
 - 실시간 데이터 검증 및 예외 처리
-  - 대기실 진입 전 닉네임 글자 수(2~12자) 제한 및 현재 접속 중인 유저와의 중복 여부를 실시간으로 검증하도록 구현했습니다.
+  - 대기실 진입 전 닉네임 글자 수(2~12자), 특수문자 ( - _ * () ~ . \ , ^ / ?)로 제한하고 현재 접속 중인 유저와의 중복 여부를 실시간으로 검증하도록 구현했습니다.
     <br>
-    ![alt text](image.png)
-    ![alt text](image-1.png)
+    <img width="517" height="264" alt="image" src="https://github.com/user-attachments/assets/e5585b9a-2a9f-479f-b4c1-1b504c201e61" />
+
+    <img width="527" height="260" alt="image" src="https://github.com/user-attachments/assets/dd9b7596-b0dd-462e-9123-6bda1d320c7f" />
+
 - 조건부 UI 활성화로 오작동 방지
   - 유효성 검사를 통과한 경우에만 '설정' 버튼이 활성화되도록 인터페이스를 제어하여 유저의 잘못된 입력을 원천 차단했습니다.
-    ![alt text](image-2.png)
+    <img width="536" height="271" alt="image" src="https://github.com/user-attachments/assets/28b839df-69c7-4a82-a6ee-7151ff3d549b" />
+
 
 ## 3. 💬 Socket.io 기반 실시간 대기실 시스템 구축
 
